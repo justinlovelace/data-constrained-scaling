@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dcscaling"
+version = "1.0.0"
+description = "Prescriptive scaling laws for data-constrained training (COLM 2026)"
+readme = "README.md"
+license = {file = "LICENSE"}
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "pandas>=2.0",
+    "scipy>=1.10",
+    "torch>=2.1,<2.10",
+]
+
+[project.optional-dependencies]
+train = [
+    "transformers>=4.40,<5",
+    "datasets>=2.14,<5",
+    "accelerate>=0.26,<1.13",
+    "wandb>=0.16",
+    "tqdm>=4.66",
+    "sentencepiece>=0.1.99",  # converts the Llama tokenizer when no fast tokenizer ships
+    "protobuf>=4.21",
+]
+figures = ["matplotlib>=3.7"]
+test = ["pytest>=7.4", "dcscaling[train,figures]"]
+
+[tool.setuptools.packages.find]
+include = ["dcscaling*"]
+
+[tool.setuptools.package-data]
+dcscaling = ["data/runs.csv", "data/fits/**/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

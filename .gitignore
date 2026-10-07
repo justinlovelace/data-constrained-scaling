@@ -216,3 +216,10 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Training and analysis outputs
+/checkpoints/
+/wandb/
+/data/cached_subsets/
+/refits/
+/figures/

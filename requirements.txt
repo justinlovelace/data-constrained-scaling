@@ -1,0 +1,23 @@
+# The tested environment (Python 3.10): pip install -r requirements.txt
+# torch 2.9.1's default wheel targets CUDA 12.8; for another CUDA version, install
+# the matching torch 2.9.1 build first (https://pytorch.org/get-started/previous-versions/).
+# Optional, for --attention flash_attention_2: flash-attn>=2.3
+numpy==1.26.4
+pandas==2.3.3
+scipy==1.15.3
+torch==2.9.1
+transformers==4.57.3
+tokenizers==0.22.2
+huggingface-hub==0.36.0
+safetensors==0.7.0
+datasets==4.4.2
+pyarrow==22.0.0
+fsspec==2025.9.0
+accelerate==1.12.0
+wandb==0.23.1
+tqdm==4.67.1
+sentencepiece==0.2.1
+protobuf==6.33.3
+matplotlib==3.10.8
+pytest==9.0.2
+-e .[train,figures,test]
